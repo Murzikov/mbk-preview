@@ -983,7 +983,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #195a88;outline-offse
 .drilling-price a { text-decoration: underline; }
 
 .well-section { margin: 0 0 1.25rem; }
-.well-section summary { width: fit-content; min-height: 44px; padding-block: .65rem; cursor: pointer; font-weight: 650; }
+.well-section summary { display: flex; align-items: center; gap: .6em; width: fit-content; max-width: 100%; min-height: 44px; padding-block: .65rem; cursor: pointer; font-weight: 650; }
 .well-section figure { display: flex; align-items: center; gap: 1.25rem; max-width: 37rem; margin: .5rem 0 1rem; }
 .well-section img { width: clamp(92px, 22vw, 138px); height: auto; border-radius: 6px; }
 .well-section figcaption p { margin: .45rem 0 0; }
@@ -991,3 +991,6 @@ button:focus-visible,input:focus-visible{outline:3px solid #195a88;outline-offse
 
 .map-phone { margin: 1.25rem 0 0; text-align: center; }
 .map-phone a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.3rem; font-weight: 700; }
+
+.well-section summary::after { content: ""; width: .45em; height: .45em; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); }
+.well-section[open] summary::after { transform: rotate(225deg); }
