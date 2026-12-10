@@ -94,6 +94,7 @@ function enableStreetLayer(map) {
 
 
 function startWellAtlas(wellRecords) {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const host = document.querySelector('#atlas-home');
   const atlas = host.firstElementChild;
   const dialog = document.querySelector('#map-dialog');
@@ -176,6 +177,7 @@ function startWellAtlas(wellRecords) {
       assemblyLink.href = 'kalkulyator-ceny-skvazhiny.html?' + query.toString();
       assemblyLink.textContent = 'Рассчитать бурение и обустройство';
     }
+    document.dispatchEvent(new CustomEvent('mbk:well-reading', {detail: {depths, place: name || (fromTown < 40000 ? town[0] : ''), href: assemblyLink.getAttribute('href'), action: assemblyLink.textContent}}));
     assemblyLink.addEventListener('click', () => {
       if (dialog.open) closeMap();
     });
@@ -214,7 +216,7 @@ function startWellAtlas(wellRecords) {
       const marker=L.marker([lat,lon],{icon,title,alt:title,keyboard:true}).addTo(markers);
       const pixel=map.latLngToContainerPoint([lat,lon]); used.push([pixel.x-size/2,pixel.y-size/2,pixel.x+size/2,pixel.y+size/2]);
       marker.on('click',()=>{
-        if (clustered) {selection.clearLayers();selectedSite=null;result.textContent=defaultMessage;moveCamera(()=>map.setView([lat,lon],Math.max(zoom+1,index.getClusterExpansionZoom(p.cluster_id)),reduceMotion.matches?{animate:false}:{})); overview.hidden=false;}
+        if (clustered) {selection.clearLayers();selectedSite=null;document.dispatchEvent(new CustomEvent('mbk:well-reading', {detail: []}));result.textContent=defaultMessage;moveCamera(()=>map.setView([lat,lon],Math.max(zoom+1,index.getClusterExpansionZoom(p.cluster_id)),reduceMotion.matches?{animate:false}:{})); overview.hidden=false;}
         else describe(dataset.wells[p.i]);
       });
     });
@@ -242,6 +244,7 @@ function startWellAtlas(wellRecords) {
   }
   function reset(){
     moveCamera(()=>map.setView(homeCenter,homeZoom(),{animate:false}));selection.clearLayers();selectedSite=null;
+    document.dispatchEvent(new CustomEvent('mbk:well-reading', {detail: []}));
     result.textContent=defaultMessage;overview.hidden=true;input.value='';closeMatches();
   }
   function init() {
