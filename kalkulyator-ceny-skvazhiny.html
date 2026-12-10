@@ -15,7 +15,7 @@
 <link href="assets/img/favicon.png" rel="icon"/>
 <link href="assets/css/fonts.css?v=57d6a77f" rel="stylesheet"/>
 <link href="assets/css/tokens.css?v=a881082e" rel="stylesheet"/>
-<link href="assets/css/site.css?v=c1c256ed" rel="stylesheet"/>
+<link href="assets/css/site.css?v=63baa650" rel="stylesheet"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,9 +26,9 @@
   ]
 }
 </script>
-<link href="assets/css/navigation.css?v=0538f66e" rel="stylesheet"/>
+<link href="assets/css/navigation.css?v=e34fdbac" rel="stylesheet"/>
 <meta content="noindex, nofollow" name="robots"/><meta content="form-action 'none'" http-equiv="Content-Security-Policy"/></head>
-<body>
+<body class="estimate-page">
 <header class="site-head">
 <div class="site-head-in">
 <a aria-label="Московская Буровая Компания, главная" class="site-brand" href="index.html"><img alt="Московская Буровая Компания" height="54" src="assets/voda/media-6db5e4effa05.png" width="154"/></a>
@@ -46,15 +46,14 @@
 <section class="hero">
 <div class="container hero-grid">
 <div>
-<h1 style="margin-top: var(--sp-3)">Смета на скважину по вашему участку</h1>
-<p class="lead">Введите глубину и выберите район или укажите участок на карте. К стоимости бурения можно прибавить подключение воды и очистку.</p><div class="well-inputs" id="known-depth">
+<h1 style="margin-top: var(--sp-3)">Сколько будет стоить ваша скважина?</h1>
+<p class="lead">Укажите район и глубину. Затем выберите, куда провести воду. Стоимость меняется сразу.</p><div class="well-inputs" id="known-depth">
 <div class="field"><label for="district">Район участка</label><select id="district"><option value="">Выберите район</option></select></div>
-<div class="field"><label for="meters">Глубина, м</label><input id="meters" inputmode="numeric" min="1" placeholder="Например, 60" step="1" type="number"/></div>
+<div class="field"><label for="meters">Глубина, м</label><input id="meters" inputmode="numeric" min="1" placeholder="60" step="1" type="number"/></div>
 <p class="estimate-status" id="drill-status" role="status"></p>
-<a class="btn-line" href="#smeta">Перейти к итогу</a>
+</div><div class="estimate-readout"><span>Предварительный итог</span><output data-live-total="">Укажите район и глубину</output><a href="#obustroistvo">Выбрать обустройство</a></div>
 </div>
-</div>
-<div class="map-widget" id="raschet">
+<details class="estimate-map" open=""><summary>Найти глубину на карте</summary><div class="map-widget" id="raschet">
 <div class="map-canvas-wrap">
 <canvas aria-label="Карта пробуренных скважин компании. Нажмите на свой район, чтобы узнать глубину и цену." role="img"></canvas>
 <p class="map-hint">Нажмите на свой район</p>
@@ -79,15 +78,15 @@
 </div>
 </div>
 <p class="muted" style="margin-top: var(--sp-4)">Метр посчитан под ключ: выезд техники, обсадные трубы, прокачка и паспорт скважины уже внутри. Минимальный заказ бурения - <b class="num">112 000 ₽</b>. Полный состав цены - на странице <a class="btn-line" href="ceny-na-burenie-i-obustroistvo-skvazhin.html">цен на бурение</a>.</p>
-</div>
+</div></details>
 </div>
 </section>
 <!-- Этап 2: обустройство -->
-<section class="section reveal">
+<section class="section reveal" id="obustroistvo">
 <div class="container">
 <div class="section-head">
-<h2>Как завести воду в дом</h2>
-<p>Выберите базовую комплектацию. Подробности и условия монтажа собраны в разделе <a class="btn-line" href="uslugi/obustroistvo-skvazhin.html">обустройство скважин</a>.</p>
+<h2>Куда провести воду?</h2>
+<p>Выберите один вариант. К стоимости бурения прибавится цена этой сборки.</p>
 </div>
 <div class="packs">
 <div class="pack" data-pick="">
@@ -96,49 +95,49 @@
 <p class="muted">Скважина закрывается оголовком и ждёт. Обустройство можно заказать позже отдельной работой.</p>
 </div>
 <div class="pack-price num">0 <small>₽</small></div>
-<label><input checked="" data-price="0" data-upper="" name="setup" type="radio" value="none"/> Выбрать</label>
-</div>
+<label><input aria-label="Пока без обустройства" checked="" data-price="0" data-upper="" name="setup" type="radio" value="none"/> <span class="pick-caption">Выбрать</span></label>
+<p class="pack-subtotal" hidden=""><span></span> · <a href="#smeta">К смете</a></p></div>
 <div class="pack" data-pick="">
 <div>
 <h3>Летнее обустройство</h3>
 <p class="muted">Насос, оголовок и вывод на полив. Вода с весны до осени, на зиму система сливается.</p>
 </div>
 <div class="pack-price num">55 000–70 000 <small>₽</small></div>
-<label><input data-price="55000" data-upper="70000" name="setup" type="radio" value="summer"/> Выбрать</label>
-</div>
+<label><input aria-label="Летнее обустройство" data-price="55000" data-upper="70000" name="setup" type="radio" value="summer"/> <span class="pick-caption">Выбрать</span></label>
+<p class="pack-subtotal" hidden=""><span></span> · <a href="#smeta">К смете</a></p></div>
 <div class="pack" data-pick="">
 <div>
 <h3>Адаптер Эконом</h3>
 <p class="muted">Врезка в обсадную трубу ниже глубины промерзания. Вода в доме круглый год без колодца над скважиной.</p>
 </div>
 <div class="pack-price num">85 000 <small>₽</small></div>
-<label><input data-price="85000" data-upper="" name="setup" type="radio" value="adapter-eco"/> Выбрать</label>
-</div>
+<label><input aria-label="Адаптер Эконом" data-price="85000" data-upper="" name="setup" type="radio" value="adapter-eco"/> <span class="pick-caption">Выбрать</span></label>
+<p class="pack-subtotal" hidden=""><span></span> · <a href="#smeta">К смете</a></p></div>
 <div class="pack" data-pick="">
 <div>
 <h3>Адаптер Стандарт</h3>
 <p class="muted">Адаптер с полной обвязкой: гидроаккумулятор, автоматика, реле давления - как городской водопровод.</p>
 </div>
 <div class="pack-price num">от 110 000 <small>₽</small></div>
-<label><input data-price="110000" data-upper="open" name="setup" type="radio" value="adapter-std"/> Выбрать</label>
-</div>
+<label><input aria-label="Адаптер Стандарт" data-price="110000" data-upper="open" name="setup" type="radio" value="adapter-std"/> <span class="pick-caption">Выбрать</span></label>
+<p class="pack-subtotal" hidden=""><span></span> · <a href="#smeta">К смете</a></p></div>
 <div class="pack" data-pick="">
 <div>
 <h3>Кессон</h3>
 <p class="muted">Герметичная камера над скважиной. Всё оборудование под землёй, доступ для обслуживания в любой сезон.</p>
 </div>
 <div class="pack-price num">165 000 <small>₽</small></div>
-<label><input data-price="165000" data-upper="" name="setup" type="radio" value="kesson"/> Выбрать</label>
-</div>
+<label><input aria-label="Кессон" data-price="165000" data-upper="" name="setup" type="radio" value="kesson"/> <span class="pick-caption">Выбрать</span></label>
+<p class="pack-subtotal" hidden=""><span></span> · <a href="#smeta">К смете</a></p></div>
 </div>
 <p>Шеф-монтаж не включает копку траншеи к дому. Гидрант, фильтр и частотный преобразователь подбираются отдельно.</p>
 </div>
 </section>
 <!-- Этап 3: водоочистка -->
-<section class="section reveal">
-<div class="container">
+<section class="section reveal" id="ochistka">
+<div class="container"><details class="filter-fold"><summary>Добавить очистку воды</summary>
 <div class="section-head">
-<h2>Какая вода пойдёт из кранов</h2>
+<h2>Какую очистку учесть в смете?</h2>
 <p>Если в воде железо или соли жёсткости, первыми страдают котёл, стиральная машина и сантехника. Что именно убирать, покажет анализ; здесь - типовые установки. Подробности - в услуге <a class="btn-line" href="uslugi/vodoochistka.html">водоочистка</a>.</p>
 </div>
 <p><label><input checked="" name="wf" type="radio" value="none"/> Пока без водоочистки - сначала анализ воды</label></p>
@@ -162,7 +161,7 @@
 </ul>
 <p class="muted">Снимает жёсткость: накипь уйдёт из чайника и с ТЭНов.</p>
 <div class="pack-price num" data-wf-price="soft">от 40 951 <small>₽</small></div>
-<label><input name="wf" type="radio" value="soft"/> Выбрать</label>
+<label><input aria-label="Снятие жёсткости" name="wf" type="radio" value="soft"/> <span class="pick-caption">Выбрать</span></label>
 </div>
 <div class="pack" data-pick="">
 <div>
@@ -179,7 +178,7 @@
 </ul>
 <p class="muted">Убирает железо: без рыжих подтёков и металлического привкуса.</p>
 <div class="pack-price num" data-wf-price="iron">от 64 139 <small>₽</small></div>
-<label><input name="wf" type="radio" value="iron"/> Выбрать</label>
+<label><input aria-label="Снятие железа" name="wf" type="radio" value="iron"/> <span class="pick-caption">Выбрать</span></label>
 </div>
 <div class="pack" data-pick="">
 <div>
@@ -197,10 +196,10 @@
 </ul>
 <p class="muted">Комбинированная: и жёсткость, и железо одной колонной. Полный состав - на <a href="ceny-na-burenie-i-obustroistvo-skvazhin.html#vodoochistka">странице цен</a>.</p>
 <div class="pack-price num" data-wf-price="combo">от 48 791 <small>₽</small></div>
-<label><input name="wf" type="radio" value="combo"/> Выбрать</label>
+<label><input aria-label="Жёсткость и железо" name="wf" type="radio" value="combo"/> <span class="pick-caption">Выбрать</span></label>
 </div>
 </div>
-</div>
+</details></div>
 </section>
 <!-- Итоговая смета -->
 <section class="section reveal" id="smeta">
@@ -303,9 +302,9 @@
 </footer>
 <script defer="" src="assets/js/data-depths.js?v=c15751a8"></script>
 <script defer="" src="assets/js/data-zones.js?v=32ee21c7"></script>
-<script defer="" src="assets/js/map.js?v=8c113ada"></script>
-<script defer="" src="assets/js/common.js?v=7672004a"></script>
-<script defer="" src="assets/js/well-estimate.js?v=739fe19c"></script>
+<script defer="" src="assets/js/map.js?v=87a8053f"></script>
+<script defer="" src="assets/js/common.js?v=ffa2346c"></script>
+<script defer="" src="assets/js/well-estimate.js?v=b8bda2b3"></script>
 <script defer="" src="assets/js/navigation.js?v=ec787623"></script>
 </body>
 </html>

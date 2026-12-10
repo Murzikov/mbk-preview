@@ -18,24 +18,6 @@
     });
   }
 
-  // Появление секций. Скрывать что-либо можно только когда мы уверены,
-  // что сможем это показать: иначе текст пропадает при сбое скрипта.
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var items = document.querySelectorAll('.reveal');
-  if (!reduced && 'IntersectionObserver' in window && items.length) {
-    document.documentElement.classList.add('js-reveal');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
-    items.forEach(function (el) { io.observe(el); });
-    // страховка: если наблюдатель почему-то не сработал, показываем всё
-    setTimeout(function () {
-      items.forEach(function (el) { el.classList.add('is-in'); });
-    }, 3000);
-  }
-
   document.querySelectorAll('form[data-lead]').forEach(function (form) {
     const button = form.querySelector('button[type="submit"]');
     button.disabled = false;

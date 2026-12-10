@@ -23,3 +23,10 @@
   .site-menu summary { font-size: .92rem; }
   .site-menu nav { width: calc(100vw - 28px); grid-template-columns: 1fr; gap: 18px; padding: 16px; max-height: 70vh; }
 }
+
+.site-head{border-bottom:1px solid #dfdfd5;color:#272c26}
+.site-brand{min-height:44px;display:inline-flex;align-items:center}
+.site-menu nav a[aria-current=page]{color:#783221;text-decoration:underline;text-underline-offset:4px}
+.site-menu summary{padding-inline:8px;min-width:44px}
+.site-menu[open] summary::before{border:0;height:16px;background:linear-gradient(45deg,transparent 44%,currentColor 44%,currentColor 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 44%,currentColor 56%,transparent 56%)}
+@media(max-width:600px){.site-head-in{gap:5px;min-height:59px}.site-menu summary{padding-inline:5px}.site-menu nav a{min-height:44px}}

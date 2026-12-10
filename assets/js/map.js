@@ -251,6 +251,10 @@
     resize();
     draw();
     io.observe(canvas);
+    const disclosure = root.closest('details');
+    if (disclosure) disclosure.addEventListener('toggle', function () {
+      if (disclosure.open) { resize(); progress = 1; draw(); }
+    });
 
     var rT;
     window.addEventListener('resize', function () {
