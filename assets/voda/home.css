@@ -998,6 +998,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #195a88;outline-offse
 .depth-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-bottom: .875rem; }
 .depth-actions .open-atlas { margin: 0; }
 .depth-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
+.well-next { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: .18em; }
 
 @media (min-width: 1000px) {
   #depth:has(.well-atlas[hidden]) {

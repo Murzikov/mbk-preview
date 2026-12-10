@@ -168,6 +168,12 @@ function startWellAtlas(wellRecords) {
     } else line(details,'p',zone ? 'Для расчёта нужна глубина.' : 'Для этого места в карте МБК нет тарифа.');
     const link = line(details,'a','Посмотреть местность в Яндекс Картах');link.href='https://yandex.ru/maps/?pt='+lon+','+lat+'&z=16&l=map';
     result.append(details);
+    const assemblyLink = line(result,'a','Выбрать обустройство скважины');
+    assemblyLink.href = '#water';
+    assemblyLink.className = 'well-next';
+    assemblyLink.addEventListener('click', () => {
+      if (dialog.open) closeMap();
+    });
     if (!reduceMotion.matches && result.animate) {
       result.getAnimations().forEach(animation=>animation.cancel());
       result.animate([{opacity:.78,transform:'translateY(3px)'},{opacity:1,transform:'none'}],
