@@ -988,3 +988,6 @@ button:focus-visible,input:focus-visible{outline:3px solid #195a88;outline-offse
 .well-section img { width: clamp(92px, 22vw, 138px); height: auto; border-radius: 6px; }
 .well-section figcaption p { margin: .45rem 0 0; }
 .map-intro { max-width: 62ch; margin: 0 0 1rem; }
+
+.map-phone { margin: 1.25rem 0 0; text-align: center; }
+.map-phone a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.3rem; font-weight: 700; }
