@@ -998,3 +998,25 @@ button:focus-visible,input:focus-visible{outline:3px solid #195a88;outline-offse
 .depth-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-bottom: .875rem; }
 .depth-actions .open-atlas { margin: 0; }
 .depth-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
+
+@media (min-width: 1000px) {
+  #depth:has(.well-atlas[hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas:
+      "title atlas"
+      "intro atlas"
+      "actions atlas"
+      "status atlas"
+      "phone atlas";
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+  }
+  #depth > .section-title { grid-area: title; }
+  #depth > .map-intro { grid-area: intro; }
+  #depth > .depth-actions { grid-area: actions; }
+  #map-load-state { grid-area: status; }
+  #atlas-home { grid-area: atlas; min-width: 0; }
+  #depth > .map-phone { grid-area: phone; }
+}
