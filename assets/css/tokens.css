@@ -1,0 +1,77 @@
+/* tokens.css - единственный источник значений. Хардкод в секциях запрещён. */
+
+:root {
+  /* Палитра (из логотипа) */
+  --brand: #AB352D;          /* фирменный: акценты, точки карты, линии. Контраст на тёмном 4.65 */
+  --brand-fill: #AA322B;     /* заливка под белым текстом: тот же цвет, контраст 4.59 */
+  --brand-press: #892720;
+  --brand-soft: #F8EEEC;
+  --ink: #182628;
+  --ink-2: #43585A;
+  --ink-3: #55686A;          /* контраст на белом 4.65 */
+  --bg: #FFFFFF;
+  --bg-2: #F1F5F4;
+  --line: #CCD7D7;
+  --ok: #1E7F3C;
+
+  /* На тёмном */
+  --d-ink: #F2F3F5;
+  --d-ink-2: #A9B0BA;
+  --d-line: #384E50;
+
+  /* Типографика */
+  --font-display: 'Geologica', 'Arial Black', sans-serif;
+  --font-text: 'Onest', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  --fs-100: 0.765rem;   /* 13 */
+  --fs-200: 0.882rem;   /* 15 */
+  --fs-300: 1rem;       /* 17 */
+  --fs-400: 1.235rem;   /* 21 */
+  --fs-500: 1.588rem;   /* 27 */
+  --fs-600: 2rem;       /* 34 */
+  --fs-700: 2.47rem;    /* 42 */
+  --fs-800: 3.294rem;   /* 56 */
+  --fs-900: 4.235rem;   /* 72 */
+
+  --lh-tight: 1.05;
+  --lh-head: 1.15;
+  --lh-text: 1.55;
+
+  --track-h1: -0.02em;
+  --track-caps: 0.08em;
+
+  /* Отступы */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* Единый отступ секций. Не переопределять. */
+  --section: clamp(52px, 6.2vw, 94px);
+
+  /* Сетка */
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+
+  /* Форма */
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-pill: 999px;
+
+  /* Движение */
+  --t-fast: 160ms;
+  --t-mid: 320ms;
+  --t-slow: 640ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Слои */
+  --z-header: 50;
+  --z-modal: 100;
+}

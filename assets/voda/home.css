@@ -940,7 +940,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #195a88;outline-offse
 .foot address a:hover,.docs a:hover{color:white;text-decoration:underline}
 .docs{padding-block:6px 14px;border-top:1px solid #496165;display:flex;flex-wrap:wrap;gap:0 24px;color:#d1deda;font-size:.85rem}
 @media(max-width:670px){
-  .hero .insert{display:none}.hero{min-height:300px;border-radius:var(--radius)}.hero-copy{padding-bottom:32px}
+  .hero{min-height:300px;border-radius:var(--radius);flex-direction:column;align-items:stretch}
+  .hero-copy{width:100%;padding-bottom:20px}
+  .hero .insert{position:relative;inset:auto;display:grid;grid-template-columns:1fr 1fr;width:100%;padding:6px 0 0;border-radius:0}
+  .hero .insert::before,.hero .insert::after{display:none}
+  .hero .insert a{justify-content:center}
   .map-tools{gap:7px;padding:9px;flex-wrap:wrap}.town-search{width:auto;flex:1 1 170px}
   #place-search input{font-size:16px;padding-left:9px}
   #expand-map{font-size:.8rem;padding-inline:8px}

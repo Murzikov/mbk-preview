@@ -171,6 +171,11 @@ function startWellAtlas(wellRecords) {
     const assemblyLink = line(result,'a','Выбрать обустройство скважины');
     assemblyLink.href = '#water';
     assemblyLink.className = 'well-next';
+    if (zone && depths.length === 1 && depths[0] > 0) {
+      const query = new URLSearchParams({district: zone[0], depth: String(depths[0])});
+      assemblyLink.href = 'kalkulyator-ceny-skvazhiny.html?' + query.toString();
+      assemblyLink.textContent = 'Рассчитать бурение и обустройство';
+    }
     assemblyLink.addEventListener('click', () => {
       if (dialog.open) closeMap();
     });

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Калькулятор стоимости скважины на воду: глубина и цена по адресу</title>
+<meta content="Соберите смету на воду в доме: глубина по ближайшим скважинам на карте, тариф района за метр, обустройство и водоочистка. Бурение и подключение в одной предварительной смете." name="description"/>
+<link href="https://murzikov.github.io/mbk-preview/kalkulyator-ceny-skvazhiny.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Калькулятор скважины: глубина и цена по вашему адресу" property="og:title"/>
+<meta content="Глубина по ближайшим скважинам, тариф района, обустройство и водоочистка в одной смете." property="og:description"/>
+<meta content="https://murzikov.github.io/mbk-preview/kalkulyator-ceny-skvazhiny.html" property="og:url"/>
+<meta content="https://murzikov.github.io/mbk-preview/assets/img/og-cover.jpg" property="og:image"/>
+<link href="assets/img/favicon.png" rel="icon"/>
+<link href="assets/css/fonts.css?v=57d6a77f" rel="stylesheet"/>
+<link href="assets/css/tokens.css?v=a881082e" rel="stylesheet"/>
+<link href="assets/css/site.css?v=c1c256ed" rel="stylesheet"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mosbur.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Калькулятор скважины", "item": "https://mosbur.com/kalkulyator-ceny-skvazhiny" }
+  ]
+}
+</script>
+<link href="assets/css/navigation.css?v=0538f66e" rel="stylesheet"/>
+<meta content="noindex, nofollow" name="robots"/><meta content="form-action 'none'" http-equiv="Content-Security-Policy"/></head>
+<body>
+<header class="site-head">
+<div class="site-head-in">
+<a aria-label="Московская Буровая Компания, главная" class="site-brand" href="index.html"><img alt="Московская Буровая Компания" height="54" src="assets/voda/media-6db5e4effa05.png" width="154"/></a>
+<nav aria-label="Основные разделы" class="site-primary"><a href="uslugi/index.html">Услуги</a><a href="ceny-na-burenie-i-obustroistvo-skvazhin.html">Цены</a><a aria-current="page" href="kalkulyator-ceny-skvazhiny.html">Калькулятор</a><a href="pochemu-nam-doveryayut.html#nashi-raboty">Наши работы</a></nav>
+<a class="site-phone" href="tel:+79859999483">+7 985 999-94-83</a>
+<details class="site-menu"><summary>Меню</summary><nav aria-label="Все разделы"><div><strong>Бурение и вода в доме</strong><a href="uslugi/index.html">Все услуги</a><a href="ceny-na-burenie-i-obustroistvo-skvazhin.html">Цены на бурение</a><a aria-current="page" href="kalkulyator-ceny-skvazhiny.html">Калькулятор скважины</a><a href="index.html#depth">Карта глубин</a><a href="info/karta-glubin.html#rayony">Глубины по районам</a><a href="uslugi/obustroistvo-skvazhin.html">Обустройство скважин</a></div><div><strong>Канализация и очистка</strong><a href="ceny-na-septiki.html">Стоимость септиков</a><a href="kalkulyator-ceny-septiki.html">Подбор септика</a><a href="uslugi/vodoochistka.html">Водоочистка</a><a href="uslugi/vodootvedenie.html">Водоотведение</a></div><div><strong>Компания</strong><a href="o-nas.html">О компании</a><a href="pochemu-nam-doveryayut.html#nashi-raboty">Фотографии работ</a><a href="kontakty.html">Контакты</a><a href="https://web.max.ru/216061981">Написать в MAX</a><a href="https://t.me/+79859999483">Написать в Telegram</a></div></nav></details>
+</div>
+</header>
+<nav aria-label="Вы здесь" class="crumbs container">
+<a href="index.html">Главная</a><span aria-hidden="true"></span>
+<span>Калькулятор скважины</span>
+</nav>
+<main>
+<!-- Этап 1: бурение по карте -->
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<h1 style="margin-top: var(--sp-3)">Смета на скважину по вашему участку</h1>
+<p class="lead">Введите глубину и выберите район или укажите участок на карте. К стоимости бурения можно прибавить подключение воды и очистку.</p><div class="well-inputs" id="known-depth">
+<div class="field"><label for="district">Район участка</label><select id="district"><option value="">Выберите район</option></select></div>
+<div class="field"><label for="meters">Глубина, м</label><input id="meters" inputmode="numeric" min="1" placeholder="Например, 60" step="1" type="number"/></div>
+<p class="estimate-status" id="drill-status" role="status"></p>
+<a class="btn-line" href="#smeta">Перейти к итогу</a>
+</div>
+</div>
+<div class="map-widget" id="raschet">
+<div class="map-canvas-wrap">
+<canvas aria-label="Карта пробуренных скважин компании. Нажмите на свой район, чтобы узнать глубину и цену." role="img"></canvas>
+<p class="map-hint">Нажмите на свой район</p>
+</div>
+<div aria-live="polite" class="map-result">
+<div class="map-result-grid">
+<div>
+<small>Глубина рядом с точкой</small>
+<b class="accent" data-out="depth">-</b>
+<small data-out="near"></small>
+</div>
+<div data-row="price">
+<small>Тариф района</small>
+<b data-out="price">-</b>
+<small data-out="zone"></small>
+</div>
+<div data-row="cost">
+<small>Бурение под ключ</small>
+<b data-out="cost">-</b>
+<small>конструкция сталь + пластик</small>
+</div>
+</div>
+</div>
+<p class="muted" style="margin-top: var(--sp-4)">Метр посчитан под ключ: выезд техники, обсадные трубы, прокачка и паспорт скважины уже внутри. Минимальный заказ бурения - <b class="num">112 000 ₽</b>. Полный состав цены - на странице <a class="btn-line" href="ceny-na-burenie-i-obustroistvo-skvazhin.html">цен на бурение</a>.</p>
+</div>
+</div>
+</section>
+<!-- Этап 2: обустройство -->
+<section class="section reveal">
+<div class="container">
+<div class="section-head">
+<h2>Как завести воду в дом</h2>
+<p>Выберите базовую комплектацию. Подробности и условия монтажа собраны в разделе <a class="btn-line" href="uslugi/obustroistvo-skvazhin.html">обустройство скважин</a>.</p>
+</div>
+<div class="packs">
+<div class="pack" data-pick="">
+<div>
+<h3>Пока без обустройства</h3>
+<p class="muted">Скважина закрывается оголовком и ждёт. Обустройство можно заказать позже отдельной работой.</p>
+</div>
+<div class="pack-price num">0 <small>₽</small></div>
+<label><input checked="" data-price="0" data-upper="" name="setup" type="radio" value="none"/> Выбрать</label>
+</div>
+<div class="pack" data-pick="">
+<div>
+<h3>Летнее обустройство</h3>
+<p class="muted">Насос, оголовок и вывод на полив. Вода с весны до осени, на зиму система сливается.</p>
+</div>
+<div class="pack-price num">55 000–70 000 <small>₽</small></div>
+<label><input data-price="55000" data-upper="70000" name="setup" type="radio" value="summer"/> Выбрать</label>
+</div>
+<div class="pack" data-pick="">
+<div>
+<h3>Адаптер Эконом</h3>
+<p class="muted">Врезка в обсадную трубу ниже глубины промерзания. Вода в доме круглый год без колодца над скважиной.</p>
+</div>
+<div class="pack-price num">85 000 <small>₽</small></div>
+<label><input data-price="85000" data-upper="" name="setup" type="radio" value="adapter-eco"/> Выбрать</label>
+</div>
+<div class="pack" data-pick="">
+<div>
+<h3>Адаптер Стандарт</h3>
+<p class="muted">Адаптер с полной обвязкой: гидроаккумулятор, автоматика, реле давления - как городской водопровод.</p>
+</div>
+<div class="pack-price num">от 110 000 <small>₽</small></div>
+<label><input data-price="110000" data-upper="open" name="setup" type="radio" value="adapter-std"/> Выбрать</label>
+</div>
+<div class="pack" data-pick="">
+<div>
+<h3>Кессон</h3>
+<p class="muted">Герметичная камера над скважиной. Всё оборудование под землёй, доступ для обслуживания в любой сезон.</p>
+</div>
+<div class="pack-price num">165 000 <small>₽</small></div>
+<label><input data-price="165000" data-upper="" name="setup" type="radio" value="kesson"/> Выбрать</label>
+</div>
+</div>
+<p>Шеф-монтаж не включает копку траншеи к дому. Гидрант, фильтр и частотный преобразователь подбираются отдельно.</p>
+</div>
+</section>
+<!-- Этап 3: водоочистка -->
+<section class="section reveal">
+<div class="container">
+<div class="section-head">
+<h2>Какая вода пойдёт из кранов</h2>
+<p>Если в воде железо или соли жёсткости, первыми страдают котёл, стиральная машина и сантехника. Что именно убирать, покажет анализ; здесь - типовые установки. Подробности - в услуге <a class="btn-line" href="uslugi/vodoochistka.html">водоочистка</a>.</p>
+</div>
+<p><label><input checked="" name="wf" type="radio" value="none"/> Пока без водоочистки - сначала анализ воды</label></p>
+<p style="margin-top: var(--sp-5)"><span class="caps">Производительность установки</span></p>
+<p>
+<label><input checked="" name="wf-perf" type="radio" value="1"/> <b class="num">1 м³/час</b></label>  
+      <label><input name="wf-perf" type="radio" value="15"/> <b class="num">1,5 м³/час</b></label>  
+      <label><input name="wf-perf" type="radio" value="2"/> <b class="num">2 м³/час</b></label>
+</p>
+<p class="muted">Одного кубометра в час хватает дому с одной ванной. Точек воды больше - берите запас, инженер сверит по факту.</p>
+<div class="packs" style="margin-top: var(--sp-6)">
+<div class="pack" data-pick="">
+<div>
+<h3>Снятие жёсткости</h3>
+<p class="muted">Убирает из воды:</p>
+</div>
+<ul>
+<li>соли жёсткости</li>
+<li>железо до 0,5 мг/л</li>
+<li>нитраты</li>
+</ul>
+<p class="muted">Снимает жёсткость: накипь уйдёт из чайника и с ТЭНов.</p>
+<div class="pack-price num" data-wf-price="soft">от 40 951 <small>₽</small></div>
+<label><input name="wf" type="radio" value="soft"/> Выбрать</label>
+</div>
+<div class="pack" data-pick="">
+<div>
+<h3>Снятие железа</h3>
+<p class="muted">Убирает из воды:</p>
+</div>
+<ul>
+<li>железо Fe2+ и Fe3+</li>
+<li>запах сероводорода</li>
+<li>марганец и мутность</li>
+<li>продукты хлорирования</li>
+<li>механические примеси</li>
+<li>нитраты</li>
+</ul>
+<p class="muted">Убирает железо: без рыжих подтёков и металлического привкуса.</p>
+<div class="pack-price num" data-wf-price="iron">от 64 139 <small>₽</small></div>
+<label><input name="wf" type="radio" value="iron"/> Выбрать</label>
+</div>
+<div class="pack" data-pick="">
+<div>
+<h3>Жёсткость и железо</h3>
+<p class="muted">Убирает из воды:</p>
+</div>
+<ul>
+<li>железо Fe2+ и Fe3+</li>
+<li>соли жёсткости</li>
+<li>запах сероводорода</li>
+<li>марганец и мутность</li>
+<li>продукты хлорирования</li>
+<li>механические примеси</li>
+<li>нитраты</li>
+</ul>
+<p class="muted">Комбинированная: и жёсткость, и железо одной колонной. Полный состав - на <a href="ceny-na-burenie-i-obustroistvo-skvazhin.html#vodoochistka">странице цен</a>.</p>
+<div class="pack-price num" data-wf-price="combo">от 48 791 <small>₽</small></div>
+<label><input name="wf" type="radio" value="combo"/> Выбрать</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Итоговая смета -->
+<section class="section reveal" id="smeta">
+<div class="container">
+<div class="section-head">
+<h2>Смета целиком</h2>
+<p>Складывается из выбранного выше. Меняйте пункты - итог пересчитается сам.</p>
+</div>
+<div class="pack">
+<div class="table-wrap">
+<table class="data">
+<tr><th>Статья</th><th>Выбрано</th><th class="num">Сумма</th></tr>
+<tr><td>Бурение под ключ</td><td data-sum="drill-what">точка на карте не выбрана</td><td class="num" data-sum="drill">-</td></tr>
+<tr><td>Обустройство</td><td data-sum="setup-what">Пока без обустройства</td><td class="num" data-sum="setup">0 ₽</td></tr>
+<tr><td>Водоочистка</td><td data-sum="wf-what">Пока без водоочистки</td><td class="num" data-sum="wf">0 ₽</td></tr>
+</table>
+</div>
+<div>
+<span class="caps">Итого</span>
+<div class="pack-price num" data-sum="total">-</div>
+</div>
+<p class="muted">Бурение в смете - ориентировочно по карте: точная глубина становится известна по факту бурения, платите за фактические метры. Обустройство и водоочистка - типовые комплектации; финальные суммы инженер закрепляет в договоре после выезда на участок.</p>
+<div class="hero-cta" style="margin: 0">
+<button class="btn btn-primary" data-open-form="" type="button">Обсудить расчёт по почте</button>
+<a class="btn-line" href="tel:+79859999483">Обсудить с инженером</a>
+</div>
+<form class="form-grid" data-lead="" hidden="" id="smeta-form" novalidate="">
+<input id="f-calc" name="calculation" type="hidden"/>
+<div class="field"><label for="f-name">Как к вам обращаться</label>
+<input autocomplete="name" id="f-name" name="name" type="text"/></div>
+<div class="field"><label for="f-phone">Телефон</label>
+<input autocomplete="tel" id="f-phone" name="phone" placeholder="+7 ___ ___-__-__" required="" type="tel"/>
+<span class="error">Введите номер, по нему перезвоним</span></div>
+<button class="btn btn-primary" disabled="" type="submit">Подготовить письмо</button>
+<a class="btn btn-ghost" data-mail-draft="" hidden="">Открыть в почте</a>
+<p class="form-note">Отправка через вашу почту. <br/><a href="assets/data/politika-konfidentsialnosti.pdf">Политика конфиденциальности</a></p>
+</form>
+</div>
+</div>
+</section>
+<!-- Смотрите также -->
+<section class="see-also reveal">
+<div class="container">
+<span class="caps">Смотрите также</span>
+<ul style="margin-top: var(--sp-4)">
+<li><a href="ceny-na-burenie-i-obustroistvo-skvazhin.html">Цены на бурение и обустройство</a></li>
+<li><a href="uslugi/obustroistvo-skvazhin.html">Обустройство скважин</a></li>
+<li><a href="info/karta-glubin.html">Карта глубин по районам</a></li>
+<li><a href="pochemu-nam-doveryayut.html">Почему нам доверяют</a></li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<img alt="Московская Буровая Компания" src="assets/img/mbc-logo-dark.png"/>
+<p>Бурение и обустройство скважин на воду, водоочистка и автономная канализация в Московской, Калужской и Тульской областях.</p>
+<p><a class="footer-phone" href="tel:+79859999483">+7 985 9999-483</a><br/>ежедневно 9:00-20:00<br/><a href="mailto:info@mosbur.com">info@mosbur.com</a></p>
+</div>
+<div>
+<span class="caps">Услуги</span>
+<ul>
+<li><a href="uslugi/skvazhina-pod-klyuch.html">Скважина под ключ</a></li>
+<li><a href="uslugi/burenie-na-vodu.html">Бурение на воду</a></li>
+<li><a href="uslugi/burenie-malogabaritnoy-ustanovkoy.html">Малогабаритное бурение</a></li>
+<li><a href="uslugi/obustroistvo-skvazhin.html">Обустройство скважин</a></li>
+<li><a href="uslugi/vodoochistka.html">Водоочистка</a></li>
+<li><a href="uslugi/vodootvedenie.html">Водоотведение</a></li>
+<li><a href="burenie-promyshlennyh-skvazhin.html">Промышленное бурение</a></li>
+</ul>
+</div>
+<div>
+<span class="caps">Цены и расчёт</span>
+<ul>
+<li><a href="ceny-na-burenie-i-obustroistvo-skvazhin.html">Цены на бурение</a></li>
+<li><a href="ceny-na-septiki.html">Септики: цены</a></li>
+<li><a href="kalkulyator-ceny-skvazhiny.html">Калькулятор скважины</a></li>
+<li><a href="kalkulyator-ceny-septiki.html">Калькулятор септика</a></li>
+<li><a href="akcii-i-specpredlozheniya.html">Акции</a></li>
+</ul>
+</div>
+<div>
+<span class="caps">Компания</span>
+<ul>
+<li><a href="pochemu-nam-doveryayut.html">Почему нам доверяют</a></li>
+<li><a href="o-nas.html">О компании</a></li>
+<li><a href="info/karta-glubin.html">Карта глубин</a></li>
+<li><a href="info/kakaya-skvazhina-mne-nuzhna.html">Какая скважина мне нужна</a></li>
+<li><a href="kontakty.html">Контакты</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>ООО «Московская Буровая Компания» · Москва, ул. Большая Полянка, д. 2 стр. 2</span>
+<span><a href="assets/data/politika-konfidentsialnosti.pdf">Политика конфиденциальности</a> · © 2026</span>
+</div>
+</div>
+</footer>
+<script defer="" src="assets/js/data-depths.js?v=c15751a8"></script>
+<script defer="" src="assets/js/data-zones.js?v=32ee21c7"></script>
+<script defer="" src="assets/js/map.js?v=8c113ada"></script>
+<script defer="" src="assets/js/common.js?v=7672004a"></script>
+<script defer="" src="assets/js/well-estimate.js?v=739fe19c"></script>
+<script defer="" src="assets/js/navigation.js?v=ec787623"></script>
+</body>
+</html>

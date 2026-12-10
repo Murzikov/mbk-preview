@@ -1,0 +1,25 @@
+.site-head { background: #fff; color: #182628; position: relative; z-index: 60; font-family: Onest, Arial, sans-serif; }
+.site-head-in { width: min(calc(100% - 2 * var(--gutter)), 1370px); margin: auto; display: flex; align-items: center; gap: clamp(12px, 2.6vw, 42px); min-height: 78px; }
+.site-brand { margin-right: auto; flex: none; }
+.site-brand img { display: block; width: 148px; height: auto; }
+.site-primary { display: flex; gap: clamp(15px, 2.4vw, 38px); }
+.site-head a, .site-menu summary { color: inherit; font-size: 1rem; line-height: 1.25; font-weight: 550; text-decoration: none; }
+.site-primary a, .site-phone, .site-menu summary { display: inline-flex; align-items: center; min-height: 44px; }
+.site-head a:hover, .site-head a:focus-visible, .site-primary [aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.site-head .site-phone { font-weight: 700; white-space: nowrap; }
+.site-menu { position: relative; }
+.site-menu summary { list-style: none; gap: 9px; cursor: pointer; }
+.site-menu summary::-webkit-details-marker { display: none; }
+.site-menu summary::before { content: ""; width: 17px; height: 8px; border-block: 2px solid currentColor; }
+.site-menu[open] summary { color: #8e2d26; }
+.site-menu nav { position: absolute; right: 0; top: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: min(720px, 92vw); max-height: 74vh; overflow: auto; background: #fff; border: 1px solid #bacaca; border-radius: 12px; padding: 22px; box-shadow: 0 9px 24px #18262819; }
+.site-menu nav strong { display: block; margin-bottom: 6px; font-size: 1rem; }
+.site-menu nav a { display: flex; align-items: center; min-height: 42px; font-size: .95rem; }
+@media(max-width: 950px) { .site-primary { display: none; } }
+@media(max-width: 600px) {
+  .site-head-in { width: calc(100% - 28px); min-height: 64px; gap: 10px; }
+  .site-brand img { width: clamp(84px, 24vw, 132px); }
+  .site-head .site-phone { font-size: clamp(.8rem, 3.45vw, 1rem); }
+  .site-menu summary { font-size: .92rem; }
+  .site-menu nav { width: calc(100vw - 28px); grid-template-columns: 1fr; gap: 18px; padding: 16px; max-height: 70vh; }
+}
